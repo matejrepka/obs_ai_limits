@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT Usage to OBS",
+  "version": "1.0.3",
+  "description": "Sends ChatGPT usage limits to a local OBS overlay.",
+  "permissions": ["alarms", "tabs"],
+  "host_permissions": [
+    "http://127.0.0.1:4173/*",
+    "http://localhost:4173/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Sync ChatGPT usage to OBS"
+  }
+}

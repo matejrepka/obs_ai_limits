@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>ChatGPT Usage Overlay</title>
+    <link rel="stylesheet" href="/overlay.css" />
+  </head>
+  <body>
+    <main class="overlay" aria-live="polite">
+      <img class="cat" src="/assets/sleeping-calico-cat.png" alt="" />
+      <header class="overlay__header">
+        <div>
+          <h1>ChatGPT usage</h1>
+        </div>
+        <span class="connection" id="connection">WAITING</span>
+      </header>
+
+      <section class="metrics" aria-label="ChatGPT usage limits">
+        <article class="metric">
+          <div class="metric__line">
+            <span class="metric__label">5H LIMIT</span>
+            <span class="metric__value" id="five-hour">--%</span>
+          </div>
+          <div class="bar" aria-hidden="true"><span id="five-hour-bar"></span></div>
+        </article>
+
+        <article class="metric">
+          <div class="metric__line">
+            <span class="metric__label">WEEKLY LIMIT</span>
+            <span class="metric__value" id="weekly">--%</span>
+          </div>
+          <div class="bar" aria-hidden="true"><span id="weekly-bar"></span></div>
+        </article>
+
+        <article class="metric">
+          <div class="metric__line">
+            <span class="metric__label">SESSION USED</span>
+            <span class="metric__value" id="session">0%</span>
+          </div>
+          <div class="bar bar--session" aria-hidden="true"><span id="session-bar"></span></div>
+        </article>
+      </section>
+
+      <p class="status" id="status">Waiting for your usage page.</p>
+    </main>
+    <script src="/overlay.js" defer></script>
+  </body>
+</html>
